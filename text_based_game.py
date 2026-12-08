@@ -234,8 +234,14 @@ def main():
                 if next_room == "The Brood Mother's Lair":
                     
                     if len(player_inventory) == 8:
-                        print("story") #fill in story and inventory requirements
-                        print("Story defeating the boss and Escaping")
+                        print(
+                            "\nYou unlock the lair with all eight items. The Brood Mother "
+                            "lunges from the dark. You use your collected gear to fight her "
+                            "answering every strike until she crashes to the cavern floor."
+                            )
+                        print(
+                            "\nWith the lair quiet at last, you climb the hidden passage "
+                            "back into the daylight.")
                         game_over = True
                         
                     elif "BOSS KEY" not in player_inventory and len(player_inventory) == 7:
@@ -247,9 +253,13 @@ def main():
                         current_room = "The Shrine of Life"
                         
                     elif "BOSS KEY" in player_inventory and len(player_inventory) < 8:
-                        print("You open the door and see boss. Maybe you should look around more")
+                        missing = 8 - len(player_inventory)
+                        print(
+                            "\nYou crack open the door and see the Brood Mother in the shadows."
+                            "\nYou're not ready yet."
+                            f"\nFind {missing} more item(s) before fighting her."
+                            )
                         current_room = "The Shrine of Life"
-                        
             else:
                 print(f"\nThere are no passages to the {direction}!")
 
@@ -279,4 +289,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
