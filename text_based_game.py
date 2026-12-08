@@ -182,7 +182,7 @@ def main():
                     print("You'll need to find another way out!")
                     current_room = next_room
                     rooms["The Hall of Torches"].pop("north", None)
-                    
+                # Requires TORCH to leave Hall of Torches    
                 if (
                     next_room != "The Hall of Torches" and direction != "north"
                     and "TORCH" not in player_inventory
@@ -190,7 +190,8 @@ def main():
         
                     print("It's too dark to continue without a light!")
                     current_room = "The Hall of Torches"
-                        
+
+                # Webbed Crypt requires The HERO'S SWORD
                 if next_room == "The Webbed Crypt":
                     
                     if "THE HERO'S SWORD" in player_inventory:
@@ -200,6 +201,7 @@ def main():
                         print("Maybe you could use something sharp to cut through the thick\nlayers of webs.\n")
                         current_room = "The Temple Armory"
                         
+                #Hidden Vault requires BOOMSHROOM        
                 if next_room == "The Hidden Vault":
                     print("There's fallen rocks blocking your way.")
                     
@@ -211,6 +213,7 @@ def main():
                         print("Maybe something could help clear the path!\n")
                         current_room = "The Wanderer's Camp"
                         
+                # Hall of Valor requires SKELETON KEY        
                 if next_room == "The Hall of Valor":
                     print("Looks like it requires a key to unlock.")
                     
