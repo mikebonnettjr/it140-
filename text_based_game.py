@@ -235,13 +235,17 @@ def main():
                     
                     if len(player_inventory) == 8:
                         print(
-                            "\nYou unlock the lair with all eight items. The Brood Mother "
-                            "lunges from the dark. You use your collected gear to fight her "
-                            "answering every strike until she crashes to the cavern floor."
+                            "\nYou unlock the lair with the BOSS KEY. The Brood Mother "
+                            "\nlunges from the dark. You use your collected gear to fight her "
+                            "\nanswering every strike until she crashes to the cavern floor."
                             )
                         print(
                             "\nWith the lair quiet at last, you climb the hidden passage "
-                            "back into the daylight.")
+                            "\nback into the daylight.")
+                            
+                        print("\n"+"="*63)
+                        print("\n       Thanks for playing the Temple of Akkala! Goodbye!\n")
+                        print("="*63)
                         game_over = True
                         
                     elif "BOSS KEY" not in player_inventory and len(player_inventory) == 7:
