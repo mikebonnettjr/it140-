@@ -7,7 +7,7 @@
 
 def show_instructions():
     """Display the game objective and available commands."""
-    # TODO: Print instructions that match your game and commands.
+    # Display Title Screen with instructions 
     print("===============================================================")
     print("              Welcome to the Temple of Akkala!")
     print(" Explore the Ancient Temple and collect all 8 items needed to")
@@ -21,10 +21,8 @@ def show_instructions():
 
 
 def show_status(current_room, player_inventory, rooms):
-    """Display the player's current game status."""
-    # TODO: Show the current room.
-    # TODO: Show the current inventory.
-    # TODO: Show the current-room item when one is available.
+    
+    # Show gameplay HUD w/ current rooms, inventory and what is in the rooms
     print("\n"+"-"*63)
     print(f"You are currently in {current_room}.\n")
     print(f"{rooms[current_room]['description']}")
@@ -35,7 +33,7 @@ def show_status(current_room, player_inventory, rooms):
 
 def main():
     """Run the main gameplay loop."""
-    # TODO: Create the full room/item dictionary from your Project One map.
+    # room dictionary with the description that will be displayed with each room. 
     rooms = {
         
         "The Entrance to the Temple of Akkala": {
@@ -125,7 +123,8 @@ def main():
             "north": "The Blast Hollow"
         },
      }
-     
+    
+     # Dictionary of which items are in each room
     room_inventory = {
         "The Hall of Torches": "TORCH",
         
@@ -144,25 +143,16 @@ def main():
         "The Hall of Valor": "THE HERO'S SWORD",
      }
      
-    # TODO: Set the player's starting room.
+    # Set the player's starting room.
     current_room =  "The Entrance to the Temple of Akkala"
-    # TODO: Create the player's inventory.
+    # Create the player's inventory.
     player_inventory = []
-    # TODO: Call the instruction function at the appropriate time.
+    # Call the instruction function at the appropriate time.
     show_instructions()
-    # TODO: Create the gameplay loop.
-    # Within the loop:
-    #   - Show player status.
-    #   - Prompt for the player's next command.
-    #   - Handle valid movement commands.
-    #   - Handle valid get-item commands.
-    #   - Validate invalid commands.
-    #   - Update room/inventory state when appropriate.
-    #   - Detect and display the required winning outcome.
-    #   - Detect and display the required losing outcome.
-    #   - End the loop when the player has won or lost
-    game_over = False
     
+    game_over = False
+
+    # Main game Loop 
     while not game_over:
         show_status(current_room, player_inventory, rooms)
         
@@ -173,7 +163,8 @@ def main():
             print("\n       Thanks for playing the Temple of Akkala! Goodbye!\n")
             print("="*63)
             game_over = True
-    
+
+        # creating the movement through rooms commands
         elif player_command.startswith("go "):
 
             direction = player_command.replace("go ", "")
@@ -230,7 +221,8 @@ def main():
                     if "SKELETON KEY" not in player_inventory:
                         print("Maybe the key is in another room.")
                         current_room = "The Blast Hollow"
-    
+
+                # sets rules for the Final Boss/exit room
                 if next_room == "The Brood Mother's Lair":
                     
                     if len(player_inventory) == 8:
@@ -267,6 +259,7 @@ def main():
             else:
                 print(f"\nThere are no passages to the {direction}!")
 
+        # creates the 'get items' command code
         elif player_command.startswith("get "):
 
             requested_item = player_command.replace("get ", "")
